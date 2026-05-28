@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>SBTI性格测试</title>
+    <style>
+        body{font-family:Arial;margin:30px;line-height:1.6}
+        .box{max-width:600px;margin:auto}
+        button{padding:10px 20px;margin-top:20px;background:#4285f4;color:white;border:none;border-radius:5px;cursor:pointer}
+        .result{margin-top:30px;padding:20px;background:#f8f9fa;border-radius:10px}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>SBTI性格测试</h1>
+        <p>每题选择最符合你的选项，最后会生成你的性格类型。</p>
+        <div id="questions"></div>
+        <button onclick="getResult()">查看结果</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        let questions = [
+            {q:"遇到问题时，你更倾向？",a:"冷静分析",b:"凭感觉判断",t:"t"},
+            {q:"社交场合你通常？",a:"安静稳重",b:"活泼主动",t:"b"},
+            {q:"做决定依靠？",a:"逻辑思考",b:"直觉感受",t:"t"},
+            {q:"你给人的印象是？",a:"沉稳可靠",b:"开朗热情",t:"b"},
+            {q:"更喜欢？",a:"计划明确",b:"随性自由",t:"s"},
+            {q:"处理新事物？",a:"先观察思考",b:"凭直觉尝试",t:"i"},
+            {q:"压力大时你会？",a:"冷静解决",b:"找人倾诉",t:"b"},
+            {q:"你更像？",a:"理性思考者",b:"直觉感受者",t:"i"},
+            {q:"做事风格？",a:"稳重踏实",b:"灵活多变",t:"s"},
+            {q:"评价自己？",a:"理智冷静",b:"敏感直觉",t:"i"}
+        ];
+
+        let qBox = document.getElementById("questions");
+        questions.forEach((q,i)=>{
+            qBox.innerHTML += `<p>${i+1}. ${q.q}</p>
+            <label><input type="radio" name="q${i}" value="a" required> ${q.a}</label><br>
+            <label><input type="radio" name="q${i}" value="b"> ${q.b}</label><hr>`;
+        });
+
+        function getResult(){
+            let count={s:0,b:0,t:0,i:0};
+            questions.forEach((q,i)=>{
+                let sel = document.querySelector(`input[name="q${i}"]:checked`);
+                if(sel) count[q.t]++;
+            });
+            let max = Object.keys(count).reduce((a,b)=>count[a]>count[b]?a:b);
+            let types={
+                s:"S 稳重型：踏实、可靠、有耐心、做事稳重",
+                b:"B 活泼型：热情开朗、善于社交、充满活力",
+                t:"T 思考型：理性、冷静、逻辑强、重视分析",
+                i:"I 直觉型：敏感、有创意、凭直觉、想象力强"
+            };
+            document.getElementById("result").innerHTML = `<h3>你的SBTI类型：${max}</h3><p>${types[max]}</p>`;
+        }
+    </script>
+</body>
+</html>
